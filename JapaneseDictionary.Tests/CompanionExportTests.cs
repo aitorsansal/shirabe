@@ -27,6 +27,31 @@ public class CompanionExportTests
         entry.GetProperty("glosses").GetProperty(language).EnumerateArray().Select(g => g.GetString()!).ToArray();
 
     [Fact]
+    public void PracticeEntryUsesTheSameFormGlossesAndAttributionAsListExport()
+    {
+        var row = R(Entry("ラジオ", "ラジオ", 7, "radio", new string('a', 81)), 5,
+            new TranslatedSense("spa", 1, ["radio (eng:)"]));
+        var entry = Assert.IsType<CompanionExport.PracticeEntry>(CompanionExport.BuildPracticeEntry(row));
+        Assert.Equal((7, "ラジオ", "ラジオ", 5), (entry.EntryId, entry.Form, entry.Reading, entry.JlptLevel!.Value));
+        Assert.Equal(DictionaryAttribution + JlptAttribution, entry.Attribution);
+        var glosses = JsonSerializer.Deserialize<Dictionary<string, string[]>>(entry.GlossesJson!);
+        Assert.NotNull(glosses);
+        Assert.Equal(["radio"], glosses["en"]);
+        Assert.Equal(["radio"], glosses["es"]);
+    }
+
+    [Fact]
+    public void PracticeEntryCanOpenWithoutSavableGlosses()
+    {
+        var row = R(Entry(glosses: [new string('a', 81)]));
+        var entry = Assert.IsType<CompanionExport.PracticeEntry>(CompanionExport.BuildPracticeEntry(row));
+        Assert.Null(entry.GlossesJson);
+        Assert.Null(entry.JlptLevel);
+        Assert.Equal(DictionaryAttribution, entry.Attribution);
+        Assert.Null(CompanionExport.BuildPracticeEntry(R(Entry(form: "<bad>"))));
+    }
+
+    [Fact]
     public void PrefersCommonReadingOverUncommonKanjiSpelling()
     {
         var rare = new DictionaryEntry(1, [new KanjiForm("其れでは", false)], [new ReadingForm("それでは", true, true, [])],

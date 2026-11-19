@@ -168,7 +168,7 @@ public sealed partial class ListDetailViewModel : ObservableObject
         var status = PracticeApp.GetStatus();
         if (status != PracticeAppStatus.Ok)
         {
-            await ShowPracticePromptAsync(status);
+            await PracticeApp.ShowAvailabilityPromptAsync(status);
             return;
         }
 
@@ -204,18 +204,7 @@ public sealed partial class ListDetailViewModel : ObservableObject
                 UiText.Format(AppResources.Lists_SendSkipped, result.Skipped), AppResources.Common_Done);
 
         status = await PracticeApp.SendAsync(result.Json, requestId);
-        if (status != PracticeAppStatus.Ok) await ShowPracticePromptAsync(status);
-    }
-
-    private static async Task ShowPracticePromptAsync(PracticeAppStatus status)
-    {
-        var absent = status == PracticeAppStatus.Absent;
-        var accepted = await Shell.Current.DisplayAlertAsync(
-            absent ? AppResources.Lists_SendAbsentTitle : AppResources.Lists_SendUpdateTitle,
-            absent ? AppResources.Lists_SendAbsentBody : AppResources.Lists_SendUpdateBody,
-            absent ? AppResources.Lists_SendGetIt : AppResources.Lists_SendUpdateAction,
-            AppResources.Common_Cancel);
-        if (accepted) await PracticeApp.OpenStoreAsync();
+        if (status != PracticeAppStatus.Ok) await PracticeApp.ShowAvailabilityPromptAsync(status);
     }
 
     [RelayCommand]

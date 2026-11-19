@@ -115,11 +115,11 @@ Card identity in NNP is `(source, entryId, form, reading)`. Importing again upda
 | `com.aitorsansal.companion.JLPT` | optional int 1–5, same meaning as `entries[].jlpt` |
 | `com.aitorsansal.companion.ATTRIBUTION` | required when `GLOSSES_JSON` or `JLPT` is present; same content rule as action 3's `attribution` |
 | Flags | `NewTask \| ClearTop \| SingleTop` (with `NewTask` alone, a running app is only brought to the front and never receives the intent) |
-| NNP min version | `TBD` |
+| NNP min version | `25` (1.6.0) |
 
 `GLOSSES_JSON` follows the same meaning rules as action 3 (drop over 80 chars, first 5, `en` required; without a surviving `en` NNP treats the glosses as absent).
 
-NNP shows its own matching exercises for that entry and offers to add the word to "Mis palabras" (see the plan). It never starts a quiz without a tap.
+NNP shows the lessons that contain matching exercises and offers to add the entry to My words or open My words if it is already saved. My words rounds can use those lesson exercises. Opening the handoff does not start a quiz.
 
 ## Receiver rules (both apps)
 
@@ -133,4 +133,5 @@ NNP shows its own matching exercises for that entry and offers to add the word t
 ## Changelog
 
 - v1 (2026-11-05): actions 1–4. Later the same day, still before any sender exists: attribution must credit JLPT data when `jlpt` is sent; meanings over 80 chars are dropped, not truncated; optional `JLPT` extra on action 4. Earlier the same day, before any implementation: launch flags `NewTask | ClearTop | SingleTop`, explicit JSON MIME type, Recents-replay and `CATEGORY_DEFAULT` rules. 2026-11-06: `form` rule for uncommon kanji spellings.
-- Min versions set for the 1.5 release: Shirabe 4 (1.1.0) for action 1's reading extra, NNP 24 (1.5.0) for action 3. Action 4 stays `TBD` until M6.
+- Min versions set for the 1.5 release: Shirabe 4 (1.1.0) for action 1's reading extra, NNP 24 (1.5.0) for action 3.
+- M6 requires NNP 25 (1.6.0) for action 4.

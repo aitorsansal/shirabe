@@ -335,4 +335,8 @@
   <data name="Lists_SendTruncated" xml:space="preserve"><value>Solo se enviarán las primeras {0} palabras.</value></data>
   <data name="Lists_SendSkipped" xml:space="preserve"><value>Palabras no enviadas: {0}</value></data>
   <data name="Settings_PracticeOpen" xml:space="preserve"><value>Abrir Nihongo no Practise</value></data>
+  <data name="Word_PractiseInNnp" xml:space="preserve"><value>Practicar en NNP</value></data>
+  <data name="Word_PractiseUnavailable" xml:space="preserve"><value>Esta entrada del diccionario no se puede enviar a Nihongo no Practise.</value></data>
+  <data name="Word_PractiseAbsent" xml:space="preserve"><value>Instala Nihongo no Practise para añadir esta palabra a tu lista de práctica.</value></data>
+  <data name="Word_PractiseUpdate" xml:space="preserve"><value>Actualiza Nihongo no Practise a la versión 1.6 o posterior para practicar esta palabra.</value></data>
 </root>

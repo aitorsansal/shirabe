@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
 using JapaneseDictionary.Core.Data;
+using JapaneseDictionary.Core.Export;
 using JapaneseDictionary.Core.Models;
 using JapaneseDictionary.Core.Search;
 using JapaneseDictionary.Resources.Localization;
@@ -32,6 +33,9 @@ public partial class WordDetailViewModel : ObservableObject
 
     [ObservableProperty]
     private bool canSpeak;
+
+    [ObservableProperty]
+    private bool canPractise;
 
     [ObservableProperty]
     private int entryId;
@@ -186,6 +190,34 @@ public partial class WordDetailViewModel : ObservableObject
         await Shell.Current.Navigation.PushModalAsync(sheet);
     }
 
+    [RelayCommand]
+    private async Task PractiseAsync()
+    {
+        if (loadedEntry is not { } entry || entry.Id != EntryId) return;
+
+        var status = PracticeApp.GetEntryStatus();
+        if (status != PracticeAppStatus.Ok)
+        {
+            await PracticeApp.ShowAvailabilityPromptAsync(status, singleEntry: true);
+            return;
+        }
+
+        var repository = data.DictionaryRepository;
+        var languages = TranslationPreferences.Selected;
+        var payload = await Task.Run(() => CompanionExport.BuildPracticeEntry(new CompanionExport.Row(entry,
+            repository.GetJlptLevel(entry.Id), repository.GetTranslatedSenses(entry.Id, languages))));
+
+        if (payload == null)
+        {
+            await Shell.Current.DisplayAlertAsync(AppResources.Word_PractiseInNnp,
+                AppResources.Word_PractiseUnavailable, AppResources.Common_Done);
+            return;
+        }
+
+        status = PracticeApp.OpenEntry(payload);
+        if (status != PracticeAppStatus.Ok) await PracticeApp.ShowAvailabilityPromptAsync(status, singleEntry: true);
+    }
+
     public void OnDisappearing()
     {
         CancelAutoplay();
@@ -203,7 +235,9 @@ public partial class WordDetailViewModel : ObservableObject
         var content = await Task.Run(() => BuildMeaningContent(entryId));
         if (content is null) return;
 
+        if (entryId != EntryId) return;
         loadedEntry = content.Entry;
+        CanPractise = true;
         EntryWord = content.Entry.PrimaryText;
         EntryReading = content.Entry.PrimaryReading;
         PitchAccents = content.PitchAccents;
