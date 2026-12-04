@@ -35,13 +35,9 @@ Done since the report: ranking by core meaning and JLPT level, matched meaning i
 
 - **Frequency order for prefix matches, compounds and related words.** `FindByPrefix`, `FindCompoundsByKanji` and `FindRelatedByKanji` rank by `FormPriority.EffectiveBand` like the rest of search (prefix: JLPT only counts when the matched form is the headword or primary reading). `FindByPrefix` also became an index range lookup instead of a LIKE scan.
 
-## 1.1c: NNP link (undecided, blocked on NNP)
+## 1.1c: NNP link
 
-Per-list CSV export for Anki (Word, Back, Reading, Meanings, Tags and a `shirabe-{JMdict id}` GUID column, via `WordListCsv`) already exists. NNP has no import and no personal-card model; the options are analysed in `../NihongoNoPractise/reports/SHIRABE_INTEGRATION_OPTIONS.md`. Nothing to build in Shirabe until NNP decides which of those it wants. Likely Shirabe-side pieces, cheapest first:
-
-- "Look up in Shirabe" from NNP needs nothing here: `ProcessTextLookupActivity` already accepts it.
-- A "Practise in NNP" button (word page and list page) that launches NNP, with a Play Store fallback. Replaces the Settings promo that opens the store listing even when NNP is installed.
-- A versioned companion JSON export (JMdict `entryId`, selected form, reading, gloss, language, attribution) next to the CSV, only once NNP's inbox/personal-card model exists. The CSV only carries the JMdict id inside the Anki GUID column (`shirabe-{id}`), with no selected form, language or attribution fields, so it isn't a proper machine-readable interchange format.
+Implemented on `shirabe-link`. Shirabe sends word lists and individual entries to NNP, and accepts lookups from NNP. The [NNP integration plan](https://github.com/aitorsansal/NihongoNoPractise/blob/shirabe-link/SHIRABE_LINK_PLAN.md) tracks compatibility tests and rollout. Publish Shirabe first so NNP's installation prompt leads to a public listing.
 
 ## 1.2: one dictionary rebuild, batch everything
 
