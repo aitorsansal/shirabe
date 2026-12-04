@@ -9,7 +9,15 @@ using JapaneseDictionary.Services;
 
 namespace JapaneseDictionary.ViewModels;
 
-public sealed record CandidateTile(string Character, int StrokeCount, float Score);
+public sealed record CandidateTile(string Character, int StrokeCount, float Score)
+{
+    /// <summary>"9 str", or a blank line when the count is unknown: stroke counts
+    /// come from KANJIDIC2, which has no kana. The blank keeps every tile the
+    /// same height.</summary>
+    public string StrokeText => StrokeCount > 0
+        ? StrokeCount + AppResources.Hand_StrokeAbbreviation
+        : " ";
+}
 
 public partial class HandwritingViewModel : ObservableObject
 {
@@ -94,7 +102,11 @@ public partial class HandwritingViewModel : ObservableObject
         }
 
         Candidates.Clear();
-        foreach (var candidate in results.Take(MaxCandidates))
+        // The model's probabilities come in 1/255 steps, and everything below that
+        // is exactly 0: for a clean drawing all but one or two of the 6,507
+        // classes score 0. Those ties keep the label file's order (あ, い, ぐ, セ…),
+        // so without this filter they padded the list as fake "matches".
+        foreach (var candidate in results.Where(c => c.Score > 0f).Take(MaxCandidates))
         {
             var info = data.DictionaryRepository.GetKanjiInfo(candidate.Character);
             Candidates.Add(new CandidateTile(candidate.Character, info?.StrokeCount ?? 0, candidate.Score));

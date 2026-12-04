@@ -27,6 +27,26 @@ public class MainActivity : MauiAppCompatActivity
             EntryLinks.Open(entryId);
     }
 
+    // When the activity finishes, MAUI disposes the window's scoped services before
+    // the views are torn down. A still-focused Entry (the search box after Back hid
+    // the keyboard, then Back again to leave) then loses focus during OnDestroy,
+    // and InputView.MapIsFocused asks the disposed provider for a service:
+    // ObjectDisposedException. By OnDestroy it is already too late, so focus is
+    // dropped while the services are still alive: on pause when finishing, and on
+    // stop in case the system destroys the activity later.
+    protected override void OnPause()
+    {
+        if (IsFinishing)
+            CurrentFocus?.ClearFocus();
+        base.OnPause();
+    }
+
+    protected override void OnStop()
+    {
+        CurrentFocus?.ClearFocus();
+        base.OnStop();
+    }
+
     protected override void OnNewIntent(Intent? intent)
     {
         base.OnNewIntent(intent);

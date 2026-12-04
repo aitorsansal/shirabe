@@ -25,6 +25,12 @@ public partial class App : Application
 
     protected override Window CreateWindow(IActivationState? activationState)
     {
-        return new Window(new AppShell());
+        var window = new Window(new AppShell());
+
+        // Leaving with Back destroys the activity but keeps the process, and the
+        // next launch builds a new Window and Shell; the old Shell must stop
+        // reacting to theme changes (see ShellLifetime).
+        window.Destroying += (_, _) => ShellLifetime.StopThemeUpdates(window.Page);
+        return window;
     }
 }

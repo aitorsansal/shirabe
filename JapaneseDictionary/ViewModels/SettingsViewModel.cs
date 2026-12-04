@@ -184,7 +184,14 @@ public sealed partial class SettingsViewModel : ObservableObject
         language.SetPreference(value);
 
         var window = Application.Current!.Windows[0];
+        var oldShell = window.Page;
         window.Page = new AppShell();
+
+        // The replaced Shell would otherwise keep its handlers and keep reacting to
+        // theme changes until collected (see ShellLifetime).
+        ShellLifetime.StopThemeUpdates(oldShell);
+        oldShell?.DisconnectHandlers();
+
         await Shell.Current.GoToAsync(nameof(SettingsPage), animate: false);
     }
 

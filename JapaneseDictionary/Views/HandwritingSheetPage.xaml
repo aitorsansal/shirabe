@@ -117,15 +117,8 @@
                                     </Border.GestureRecognizers>
                                     <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
                                         <Label Text="{Binding Character}" FontFamily="NotoSerifJPSemiBold" LineHeight="0.8" FontSize="30" HorizontalOptions="Center" TextColor="{AppThemeBinding Light={StaticResource InkPrimaryLight}, Dark={StaticResource InkPrimaryDark}}" />
-                                        <Label FontFamily="ArchivoSemiBold" FontSize="9" CharacterSpacing="0.6" HorizontalOptions="Center" TextTransform="Uppercase"
-                                               TextColor="{AppThemeBinding Light={StaticResource InkTertiaryLight}, Dark={StaticResource InkTertiaryDark}}">
-                                            <Label.FormattedText>
-                                                <FormattedString>
-                                                    <Span Text="{Binding StrokeCount}" />
-                                                    <Span Text="{x:Static res:AppResources.Hand_StrokeAbbreviation}" />
-                                                </FormattedString>
-                                            </Label.FormattedText>
-                                        </Label>
+                                        <Label Text="{Binding StrokeText}" FontFamily="ArchivoSemiBold" FontSize="9" CharacterSpacing="0.6" HorizontalOptions="Center" TextTransform="Uppercase"
+                                               TextColor="{AppThemeBinding Light={StaticResource InkTertiaryLight}, Dark={StaticResource InkTertiaryDark}}" />
                                     </VerticalStackLayout>
                                 </Border>
                             </DataTemplate>

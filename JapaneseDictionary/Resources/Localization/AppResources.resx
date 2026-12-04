@@ -168,8 +168,8 @@
   <data name="Settings_LanguageSystem" xml:space="preserve"><value>SYSTEM</value></data>
   <data name="Settings_LanguageSystemDescription" xml:space="preserve"><value>Follow the system language</value></data>
   <data name="Settings_Translations" xml:space="preserve"><value>TRANSLATION LANGUAGES</value></data>
-  <data name="Settings_TranslationsNote" xml:space="preserve"><value>Also show meanings and example-sentence translations in these languages, when the dictionary has them. English is always shown.</value></data>
-  <data name="Settings_LanguageNote" xml:space="preserve"><value>Only the interface is translated. Search and the main meanings stay in English; pick Spanish, French or German meanings below.</value></data>
+  <data name="Settings_TranslationsNote" xml:space="preserve"><value>Also show meanings and example-sentence translations in these languages, when the dictionary has them, and search by those meanings. English is always shown.</value></data>
+  <data name="Settings_LanguageNote" xml:space="preserve"><value>Only the interface is translated. The main meanings stay in English; turn on Spanish, French or German below to add theirs.</value></data>
   <data name="Settings_Audio" xml:space="preserve"><value>AUDIO</value></data>
   <data name="Settings_VoiceReady" xml:space="preserve"><value>A Japanese voice is installed. Word readings and example sentences can be read aloud.</value></data>
   <data name="Settings_VoiceMissing" xml:space="preserve"><value>No Japanese voice found. Install one in the system text-to-speech settings to hear readings.</value></data>

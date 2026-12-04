@@ -168,8 +168,8 @@
   <data name="Settings_LanguageSystem" xml:space="preserve"><value>SISTEMA</value></data>
   <data name="Settings_LanguageSystemDescription" xml:space="preserve"><value>Segueix l'idioma del sistema</value></data>
   <data name="Settings_Translations" xml:space="preserve"><value>IDIOMES DE TRADUCCIÓ</value></data>
-  <data name="Settings_TranslationsNote" xml:space="preserve"><value>Mostra també els significats i les traduccions de les frases d'exemple en aquests idiomes, quan el diccionari els té. L'anglès sempre es mostra.</value></data>
-  <data name="Settings_LanguageNote" xml:space="preserve"><value>Només es tradueix la interfície. La cerca i els significats principals continuen en anglès; tria a sota els significats en castellà, francès o alemany.</value></data>
+  <data name="Settings_TranslationsNote" xml:space="preserve"><value>Mostra també els significats i les traduccions de les frases d'exemple en aquests idiomes, quan el diccionari els té, i permet cercar per aquests significats. L'anglès sempre es mostra.</value></data>
+  <data name="Settings_LanguageNote" xml:space="preserve"><value>Només es tradueix la interfície. Els significats principals continuen en anglès; activa a sota el castellà, el francès o l'alemany per afegir-hi els seus.</value></data>
   <data name="Settings_Audio" xml:space="preserve"><value>ÀUDIO</value></data>
   <data name="Settings_VoiceReady" xml:space="preserve"><value>Hi ha una veu japonesa instal·lada. Es poden llegir en veu alta les lectures i les frases d'exemple.</value></data>
   <data name="Settings_VoiceMissing" xml:space="preserve"><value>No s'ha trobat cap veu japonesa. Instal·la'n una a la configuració de síntesi de veu del sistema per sentir les lectures.</value></data>
