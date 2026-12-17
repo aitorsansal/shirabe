@@ -10,4 +10,15 @@
     <color name="lookupGlossBody">#d8d5d3</color>
     <color name="lookupReadingAccent">#c9a8f0</color>
     <color name="lookupBorder">#40ffffff</color>
+
+    <!-- Home screen widget: see values/colors.xml. -->
+    <color name="widgetSurface">@color/widgetSurfaceDark</color>
+    <color name="widgetRule">@color/widgetRuleDark</color>
+    <color name="widgetInk">@color/widgetInkDark</color>
+    <color name="widgetInkSecondary">@color/widgetInkSecondaryDark</color>
+    <color name="widgetGlossBody">@color/widgetGlossBodyDark</color>
+    <color name="widgetReadingAccent">@color/widgetReadingAccentDark</color>
+    <color name="widgetBadgeFill">@color/widgetBadgeFillDark</color>
+    <color name="widgetBadgeText">@color/widgetBadgeTextDark</color>
+    <color name="widgetBadgeBorder">@color/widgetBadgeBorderDark</color>
 </resources>

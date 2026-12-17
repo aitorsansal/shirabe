@@ -59,6 +59,10 @@ Four projects:
 
 The headword (`DictionaryEntry.PrimaryText`) is the most common kanji spelling, except for words whose first sense is tagged `uk` (usually kana) and that have no common kanji spelling: those lead with the reading (ながら, しまう, なるほど, イタリア) and list the kanji under other forms. The rule lives in Core, so DataBuilder's stored `WordEntryRow.PrimaryText` and the app's detail page always agree.
 
+### Word of the day
+
+`DailyWord.Resolve` (Core) is the one entry point, shared by the search page's card and the Android home screen widget, so they always agree. The word is a pure function of the date and the chosen pools (`DailyWordPool`: N5..N1 by `WordEntryRow.JlptLevel`, plus `OtherCommon`, the common words with no JLPT level; the ~196k uncommon untagged entries are never used). Pools are balanced, not merged: `WordOfTheDay.Pick` gives each ticked pool an equal share of days by rotating through them, then steps through the day's pool with a prime stride, so a pool repeats only once all its words have come up. The selection lives in `Services/DailyWordPreferences` (never empty) and is chosen in Settings.
+
 ### Theming
 
 `Resources/Styles/Colors.xaml` defines Light/Dark token pairs, plus fixed-role accents (same value in both themes, e.g. the purple draw button) and a five-hue palette (`Hue0`..`Hue4` Fill/Text/Border × Light/Dark) cycled across word-class tags, badges, and kanji meta chips. `Styles.xaml`'s implicit styles consume these via `AppThemeBinding`, which reacts automatically to `Application.Current.UserAppTheme`. `ThemeService` (DI singleton, also stashed into `Application.Resources["ThemeService"]` by `App.xaml.cs` so XAML can bind to it directly) owns the light/dark toggle and persists the choice via `Preferences`.
@@ -78,6 +82,10 @@ UI text is in English, Spanish and Catalan: `Resources/Localization/AppResources
 ### Android / ONNX
 
 Handwriting recognition (`DaKanjiRecognizer`) loads `char_classifier.onnx` via `Microsoft.ML.OnnxRuntime`. Getting `libonnxruntime.so` into the Android APK needs three explicit workarounds in `JapaneseDictionary.csproj` (forcing `AndroidApplication=true` early, explicit `RuntimeIdentifiers` even in Debug, and manually adding the `AndroidLibrary` item from the package's own contents) — read the comments there before touching the OnnxRuntime version or Android target settings.
+
+### Android home screen widget
+
+`Platforms/Android/DailyWordWidget/` shows the word of the day. The receiver's Java name is fixed (`com.aitorsansal.japanesedictionary.DailyWordWidgetProvider`) because placed widgets are bound to it; don't rename it. It often runs with no app UI, so it doesn't use DI or `AppDataContext`: it opens its own read-only `DictionaryRepository` on the extracted dictionary (showing an "open the app once" placeholder until there is one) and closes it again. The word and reading are white bitmaps drawn in Noto Serif JP (RemoteViews can't use app fonts) and tinted by the layout, so the launcher switches day/night itself; a pinned Light/Dark app theme overrides the colours in code. Refreshes come from an inexact `RTC` alarm just after midnight, `updatePeriodMillis` (3 h) as the fallback, and `DailyWordWidget.RequestUpdate()` when the app changes the pools or theme. None of this needs a permission; keep it that way, since the privacy policy says Shirabe asks for none.
 
 ### Design reference
 

@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
 using JapaneseDictionary.Core.Models;
+using JapaneseDictionary.Core.Search;
 using JapaneseDictionary.Resources.Localization;
 using JapaneseDictionary.Services;
 using JapaneseDictionary.Views;
@@ -42,6 +43,36 @@ public sealed class TranslationLanguageRow : ObservableObject
     }
 }
 
+/// <summary>One word-of-the-day pool switch in Settings, saved straight to
+/// <see cref="DailyWordPreferences"/>. Unticking the last one is refused and the
+/// switch flips back on.</summary>
+public sealed class DailyWordPoolRow : ObservableObject
+{
+    public required DailyWordPool Pool { get; init; }
+    public required string Label { get; init; }
+
+    private bool isSelected;
+
+    public bool IsSelected
+    {
+        get => isSelected;
+        set
+        {
+            if (value == isSelected) return;
+            if (!DailyWordPreferences.Set(Pool, value))
+            {
+                // The Switch has already drawn itself off; re-raising after this
+                // change settles is what makes it redraw on.
+                MainThread.BeginInvokeOnMainThread(() => OnPropertyChanged(nameof(IsSelected)));
+                return;
+            }
+            SetProperty(ref isSelected, value);
+        }
+    }
+
+    internal void Initialize(bool selected) => isSelected = selected;
+}
+
 public sealed partial class SettingsViewModel : ObservableObject
 {
     [ObservableProperty]
@@ -76,6 +107,19 @@ public sealed partial class SettingsViewModel : ObservableObject
 
     public IReadOnlyList<TranslationLanguageRow> TranslationLanguageRows { get; } = TranslationLanguages.All
         .Select(l => new TranslationLanguageRow { Code = l.Code, Endonym = l.Endonym, IsSelected = TranslationPreferences.IsSelected(l.Code) })
+        .ToList();
+
+    public IReadOnlyList<DailyWordPoolRow> DailyWordPoolRows { get; } = DailyWordPools.All
+        .Select(pool =>
+        {
+            var row = new DailyWordPoolRow
+            {
+                Pool = pool,
+                Label = pool == DailyWordPool.OtherCommon ? AppResources.Settings_DailyWordOther : pool.ToString(),
+            };
+            row.Initialize(DailyWordPreferences.IsSelected(pool));
+            return row;
+        })
         .ToList();
 
     public bool IsThemeSystem => theme.Preference == ThemePreference.System;

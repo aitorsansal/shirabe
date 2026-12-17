@@ -167,6 +167,9 @@
   <data name="Settings_Language" xml:space="preserve"><value>Language</value></data>
   <data name="Settings_LanguageSystem" xml:space="preserve"><value>SYSTEM</value></data>
   <data name="Settings_LanguageSystemDescription" xml:space="preserve"><value>Follow the system language</value></data>
+  <data name="Settings_DailyWord" xml:space="preserve"><value>DAILY WORD</value></data>
+  <data name="Settings_DailyWordOther" xml:space="preserve"><value>Other common words</value></data>
+  <data name="Settings_DailyWordNote" xml:space="preserve"><value>Where the word of the day comes from, on the search page and in the home screen widget. Each level you tick gets an equal share of days. JLPT levels are unofficial estimates.</value></data>
   <data name="Settings_Translations" xml:space="preserve"><value>TRANSLATION LANGUAGES</value></data>
   <data name="Settings_TranslationsNote" xml:space="preserve"><value>Also show meanings and example-sentence translations in these languages, when the dictionary has them, and search by those meanings. English is always shown.</value></data>
   <data name="Settings_LanguageNote" xml:space="preserve"><value>Only the interface is translated. The main meanings stay in English; turn on Spanish, French or German below to add theirs.</value></data>
@@ -316,6 +319,7 @@
   <data name="Pos_v1_s" xml:space="preserve"><value>ichidan verb, くれる special class</value></data>
   <data name="Pos_v_unspec" xml:space="preserve"><value>verb, unspecified</value></data>
   <data name="Pos__archaicVerb" xml:space="preserve"><value>archaic verb class (nidan/yodan)</value></data>
+  <data name="Widget_OpenAppFirst" xml:space="preserve"><value>Open Shirabe once to show the word of the day here.</value></data>
   <data name="Search_WordOfTheDay" xml:space="preserve"><value>Word of the day</value></data>
   <data name="Search_WildcardStart" xml:space="preserve"><value>Use </value></data>
   <data name="Search_WildcardMiddle" xml:space="preserve"><value> for one character and </value></data>

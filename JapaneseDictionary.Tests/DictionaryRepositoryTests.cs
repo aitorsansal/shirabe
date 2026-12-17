@@ -1,6 +1,7 @@
 using JapaneseDictionary.Core.Data;
 using JapaneseDictionary.Core.Data.Schema;
 using JapaneseDictionary.Core.Models;
+using JapaneseDictionary.Core.Search;
 
 using SQLite;
 
@@ -58,15 +59,51 @@ public class DictionaryRepositoryTests : IDisposable
         }
     }
 
-    [SkippableFact]
-    public void GetJlptEntryIds_IsOrderedCachedAndOnlyIncludesJlptEntries()
+    [SkippableTheory]
+    [InlineData(DailyWordPool.N5, 5, 600, 750)]
+    [InlineData(DailyWordPool.N4, 4, 550, 700)]
+    [InlineData(DailyWordPool.N3, 3, 1500, 1800)]
+    [InlineData(DailyWordPool.N2, 2, 1600, 1900)]
+    [InlineData(DailyWordPool.N1, 1, 2800, 3300)]
+    public void GetDailyWordPoolIds_JlptPoolsAreOrderedCachedAndSingleLevel(DailyWordPool pool, int level, int min, int max)
     {
         Skip.If(repo == null, "dictionary.db3 not built");
-        var ids = repo!.GetJlptEntryIds();
-        Assert.InRange(ids.Count, 7000, 8500);
-        Assert.Same(ids, repo.GetJlptEntryIds());
+        var ids = repo!.GetDailyWordPoolIds(pool);
+        Assert.InRange(ids.Count, min, max);
+        Assert.Same(ids, repo.GetDailyWordPoolIds(pool));
         Assert.Equal(ids.OrderBy(id => id), ids);
-        Assert.All(ids, id => Assert.NotNull(repo.GetJlptLevel(id)));
+        Assert.All(ids.Take(200), id => Assert.Equal(level, repo.GetJlptLevel(id)));
+    }
+
+    [SkippableFact]
+    public void GetDailyWordPoolIds_OtherCommonHoldsOnlyCommonWordsWithoutJlpt()
+    {
+        Skip.If(repo == null, "dictionary.db3 not built");
+        var ids = repo!.GetDailyWordPoolIds(DailyWordPool.OtherCommon);
+        Assert.InRange(ids.Count, 12000, 20000);
+        Assert.Equal(ids.OrderBy(id => id), ids);
+
+        using var db = new SQLiteConnection(DbPath, SQLiteOpenFlags.ReadOnly);
+        Assert.Equal(ids.Count, db.ExecuteScalar<int>("SELECT COUNT(*) FROM WordEntryRow WHERE JlptLevel IS NULL AND IsCommon = 1"));
+        Assert.All(ids.Take(200), id => Assert.Null(repo.GetJlptLevel(id)));
+    }
+
+    [SkippableFact]
+    public void DailyWord_ResolvesAWordFromTheDaysBucket()
+    {
+        Skip.If(repo == null, "dictionary.db3 not built");
+        var start = new DateOnly(2026, 12, 17);
+        DailyWordPool[] pools = [DailyWordPool.N5, DailyWordPool.OtherCommon];
+        for (var day = 0; day < 6; day++)
+        {
+            var date = start.AddDays(day);
+            var word = DailyWord.Resolve(repo!, date, pools);
+            Assert.NotNull(word);
+            var expectedPool = pools[date.DayNumber % 2];
+            Assert.Contains(word.Value.Entry.Id, repo.GetDailyWordPoolIds(expectedPool));
+            Assert.Equal(DailyWordPools.JlptLevel(expectedPool), word.Value.JlptLevel);
+            Assert.Equal(word.Value.Entry.Id, DailyWord.Resolve(repo, date, pools.Reverse())!.Value.Entry.Id);
+        }
     }
 
     [SkippableTheory]

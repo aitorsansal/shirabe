@@ -47,7 +47,7 @@ public partial class SearchViewModel : ObservableObject
 
     public bool HasDailyWord => DailyWord != null;
 
-    private DateOnly? dailyWordDate;
+    private (DateOnly Date, string Pools)? dailyWordKey;
 
     public bool ShowDailyReading => DailyWord is { } word && word.Reading != word.Word;
 
@@ -78,25 +78,27 @@ public partial class SearchViewModel : ObservableObject
         RefreshRecents();
         await EntryLinks.OpenPendingAsync();
 
-        // The word is a pure function of the date (WordOfTheDay.PickIndex), so it only
-        // needs loading again when the date has changed, e.g. the app was left open
-        // past midnight.
+        // The word is a pure function of the date and the chosen pools (DailyWord),
+        // so it only needs loading again when either changed: the app was left open
+        // past midnight, or the pools were changed in Settings.
         var date = DateOnly.FromDateTime(DateTime.Now);
-        if (date == dailyWordDate && DailyWord != null) return;
-        dailyWordDate = date;
+        var pools = DailyWordPreferences.Selected;
+        var key = (date, DailyWordPools.Serialize(pools));
+        if (key == dailyWordKey && DailyWord != null) return;
+        dailyWordKey = key;
         DailyWord = await Task.Run(() =>
         {
-            var repo = data.DictionaryRepository;
-            var pool = repo.GetJlptEntryIds();
-            if (pool.Count == 0) return null;
-            var id = WordOfTheDay.PickIndex(date, pool.Count);
-            var entry = repo.GetEntry(pool[id]);
-            if (entry == null) return null;
-            return SearchResultRow.FromEntry(entry, repo.GetJlptLevel(entry.Id)) with
+            if (Core.Search.DailyWord.Resolve(data.DictionaryRepository, date, pools) is not { } word) return null;
+            var (entry, jlpt) = word;
+            return SearchResultRow.FromEntry(entry, jlpt) with
             {
                 Gloss = entry.MeaningGlosses.FirstOrDefault() ?? "",
             };
         });
+
+        // Also the first point after an install where the dictionary is in place,
+        // so a widget added before the first launch fills in now.
+        DailyWordWidget.RequestUpdate();
     }
 
     partial void OnQueryChanged(string value)

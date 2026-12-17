@@ -14,4 +14,20 @@
     <color name="lookupGlossBody">#444141</color>
     <color name="lookupReadingAccent">#6b3aa8</color>
     <color name="lookupBorder">#4d201e1d</color>
+
+    <!-- Home screen widget (DailyWordWidget) — mirrors the light-mode tokens in
+         Resources/Styles/Colors.xaml, like the lookup* colours above. Dark values
+         live in values-night/colors.xml and are used when the app's theme follows
+         the system; a pinned Light or Dark theme picks the matching set in code
+         (widget_light.xml / widget_dark.xml), since the launcher only knows the
+         system's day/night setting. -->
+    <color name="widgetSurface">@color/widgetSurfaceLight</color>
+    <color name="widgetRule">@color/widgetRuleLight</color>
+    <color name="widgetInk">@color/widgetInkLight</color>
+    <color name="widgetInkSecondary">@color/widgetInkSecondaryLight</color>
+    <color name="widgetGlossBody">@color/widgetGlossBodyLight</color>
+    <color name="widgetReadingAccent">@color/widgetReadingAccentLight</color>
+    <color name="widgetBadgeFill">@color/widgetBadgeFillLight</color>
+    <color name="widgetBadgeText">@color/widgetBadgeTextLight</color>
+    <color name="widgetBadgeBorder">@color/widgetBadgeBorderLight</color>
 </resources>

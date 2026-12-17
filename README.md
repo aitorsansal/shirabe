@@ -10,6 +10,7 @@ Shirabe (調べ, "looking something up") is an offline Japanese dictionary (Engl
 - **Pitch accent** drawn over the word's reading on the detail page, and **JLPT levels** (N5 to N1, unofficial estimates) on words and kanji.
 - **Romaji word readings** in results, word details and system-wide lookup, enabled by default and switchable in Settings. Converted offline from dictionary kana readings, with kana-spelled long vowels (for example, `gakkou` and `koohii`). Example sentence readings are not included.
 - **System-wide lookup**: select text in any Android app and choose "Look Up" in the selection toolbar to see a quick result popup without leaving the app.
+- **Word of the day** on the search page and in a **home screen widget**, from the JLPT levels (and other common words) you choose in Settings.
 - **Light and dark themes**, switchable in the app.
 - Recent searches are stored locally on the device.
 

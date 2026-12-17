@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The home screen widget's name and description in the launcher's widget
+     picker. Like lookup_strings.xml, Android picks these by the system language;
+     the text inside the widget comes from AppResources and follows the in-app
+     language. -->
+<resources>
+    <string name="daily_word_widget_label">Paraula del dia</string>
+    <string name="daily_word_widget_description">Una paraula al dia de Shirabe, dels nivells triats a Configuració.</string>
+</resources>

@@ -15,6 +15,13 @@ public sealed partial class ThemeService : ObservableObject
 {
     private const string PreferenceKey = "theme_preference";
 
+    /// <summary>The saved choice, readable without an instance (the home screen widget
+    /// runs outside the app's UI, where there is no <see cref="Application"/>).</summary>
+    public static ThemePreference StoredPreference =>
+        Enum.TryParse<ThemePreference>(Preferences.Default.Get(PreferenceKey, nameof(ThemePreference.System)), out var stored)
+            ? stored
+            : ThemePreference.System;
+
     [ObservableProperty]
     private bool isDark;
 
@@ -23,9 +30,7 @@ public sealed partial class ThemeService : ObservableObject
 
     public ThemeService()
     {
-        Apply(Enum.TryParse<ThemePreference>(Preferences.Default.Get(PreferenceKey, nameof(ThemePreference.System)), out var stored)
-            ? stored
-            : ThemePreference.System);
+        Apply(StoredPreference);
 
         Application.Current!.RequestedThemeChanged += (_, _) => IsDark = ResolveIsDark();
     }
@@ -39,6 +44,7 @@ public sealed partial class ThemeService : ObservableObject
     {
         Preferences.Default.Set(PreferenceKey, next.ToString());
         Apply(next);
+        DailyWordWidget.RequestUpdate();
     }
 
     private void Apply(ThemePreference preference)

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Both fixed sets of the home screen widget's colours (Resources/Styles/Colors.xaml:
+     Surface, RuleMinor, InkPrimary, InkSecondary, InkGlossBody, ReadingAccent, Hue4).
+     colors.xml maps the night-aware widget* names onto these. -->
+<resources>
+    <color name="widgetSurfaceLight">#ffffff</color>
+    <color name="widgetRuleLight">#2e201e1d</color>
+    <color name="widgetInkLight">#201e1d</color>
+    <color name="widgetInkSecondaryLight">#605d5d</color>
+    <color name="widgetGlossBodyLight">#444141</color>
+    <color name="widgetReadingAccentLight">#6b3aa8</color>
+    <color name="widgetBadgeFillLight">#ecdff8</color>
+    <color name="widgetBadgeTextLight">#5a2f8f</color>
+    <color name="widgetBadgeBorderLight">#b98fe6</color>
+
+    <color name="widgetSurfaceDark">#232527</color>
+    <color name="widgetRuleDark">#24ffffff</color>
+    <color name="widgetInkDark">#f0eeec</color>
+    <color name="widgetInkSecondaryDark">#b7b3b1</color>
+    <color name="widgetGlossBodyDark">#d8d5d3</color>
+    <color name="widgetReadingAccentDark">#c9a8f0</color>
+    <color name="widgetBadgeFillDark">#2a1f3d</color>
+    <color name="widgetBadgeTextDark">#c9a8f0</color>
+    <color name="widgetBadgeBorderDark">#5a2f8f</color>
+</resources>

@@ -1,5 +1,6 @@
 using JapaneseDictionary.Core.Data.Schema;
 using JapaneseDictionary.Core.Models;
+using JapaneseDictionary.Core.Search;
 
 using SQLite;
 
@@ -14,7 +15,7 @@ namespace JapaneseDictionary.Core.Data;
 public sealed class DictionaryRepository : IDisposable
 {
     private readonly SQLiteConnection db;
-    private IReadOnlyList<int>? jlptEntryIds;
+    private readonly Dictionary<DailyWordPool, IReadOnlyList<int>> dailyWordPoolIds = [];
 
     public DictionaryRepository(string databasePath)
     {
@@ -298,10 +299,20 @@ public sealed class DictionaryRepository : IDisposable
             row.RadicalNumber, row.SkipCode, Split(row.OnReadingsJoined), Split(row.KunReadingsJoined), Split(row.MeaningsJoined), row.JlptN);
     }
 
-    /// <summary>The stable, cached pool of entries with an unofficial JLPT level.</summary>
-    public IReadOnlyList<int> GetJlptEntryIds() =>
-        jlptEntryIds ??= db.Query<WordEntryRow>("SELECT Id FROM WordEntryRow WHERE JlptLevel IS NOT NULL ORDER BY Id")
-            .Select(row => row.Id).ToArray();
+    /// <summary>The stable, cached, id-ordered entries of one word-of-the-day pool: one
+    /// unofficial JLPT level, or the common words with no JLPT level.</summary>
+    public IReadOnlyList<int> GetDailyWordPoolIds(DailyWordPool pool)
+    {
+        lock (dailyWordPoolIds)
+        {
+            if (dailyWordPoolIds.TryGetValue(pool, out var cached)) return cached;
+
+            var rows = DailyWordPools.JlptLevel(pool) is { } level
+                ? db.Query<WordEntryRow>("SELECT Id FROM WordEntryRow WHERE JlptLevel = ? ORDER BY Id", level)
+                : db.Query<WordEntryRow>("SELECT Id FROM WordEntryRow WHERE JlptLevel IS NULL AND IsCommon = 1 ORDER BY Id");
+            return dailyWordPoolIds[pool] = rows.Select(row => row.Id).ToArray();
+        }
+    }
 
     /// <summary>The entry's unofficial JLPT level (5 = N5 … 1 = N1), or null.</summary>
     public int? GetJlptLevel(int entryId) =>
